@@ -1,7 +1,7 @@
 #include <fmt/format.h>
-#include <greeter/greeter.h>
+#include <learncpp/greeter.h>
 
-using namespace greeter;
+using namespace learncpp;
 
 Greeter::Greeter(std::string _name) : name(std::move(_name)) {}
 

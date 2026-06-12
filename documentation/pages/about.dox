@@ -1,5 +1,5 @@
 /** @page about About
-  @section doc ModernCppStarter Documentation 
-  This is the auto-generated documentation for the initial project of the ModernCppStarter.
-  It shows how we can use Doxygen to automatically build a browsable documentation for your projects.
+  @section doc learn-cpp Documentation
+  This is the generated documentation for the minimal learn-cpp C++20 learning project.
+  The first version documents the welcome program and its small reusable library.
 */

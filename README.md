@@ -2,7 +2,7 @@
 
 `learn-cpp` is a minimal C++20 learning project.
 
-The first version intentionally contains one small program: `Greeter`. It is used
+The first version intentionally contains one small program: `learn-cpp`. It is used
 to show the basic structure of a modern C++ project:
 
 - a reusable library in `include/` and `source/`
@@ -14,7 +14,7 @@ to show the basic structure of a modern C++ project:
 The goal is to keep the starting point easy to read, build, run, and test before
 adding more C++ examples.
 
-## Build And Run The Greeter Program
+## Build And Run The Welcome Program
 
 Configure and build the standalone executable:
 
@@ -26,7 +26,7 @@ cmake --build build/standalone
 Run it:
 
 ```bash
-./build/standalone/Greeter --name World --lang en
+./build/standalone/learn-cpp --name World --lang en
 ```
 
 Expected output:
@@ -38,7 +38,7 @@ Hello, World!
 Show the available options:
 
 ```bash
-./build/standalone/Greeter --help
+./build/standalone/learn-cpp --help
 ```
 
 ## Run Tests
@@ -59,7 +59,7 @@ CTEST_OUTPUT_ON_FAILURE=1 cmake --build build/test --target test
 You can also run the test executable directly:
 
 ```bash
-./build/test/GreeterTests
+./build/test/LearnCppTests
 ```
 
 ## Build Everything
@@ -75,19 +75,19 @@ cmake --build build
 Run the standalone executable from the combined build:
 
 ```bash
-./build/standalone/Greeter --name Learner --lang en
+./build/standalone/learn-cpp --name Learner --lang en
 ```
 
 Run the tests from the combined build:
 
 ```bash
-./build/test/GreeterTests
+./build/test/LearnCppTests
 ```
 
 ## Current Scope
 
 This repository is intentionally small. The first version keeps only the
-`Greeter` example and uses it to introduce the project workflow. More C++20
+`learn-cpp` example and uses it to introduce the project workflow. More C++20
 language examples can be added later after this minimal baseline is clear.
 
 ## Acknowledgements
