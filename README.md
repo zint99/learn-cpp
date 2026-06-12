@@ -16,6 +16,32 @@ adding more C++ examples.
 
 ## Build And Run The Welcome Program
 
+For the shortest path, use the learner entry script:
+
+```bash
+./scripts/run-welcome.sh
+```
+
+Expected output:
+
+```text
+Hello, World!
+```
+
+You can pass a name:
+
+```bash
+./scripts/run-welcome.sh Alice
+```
+
+Expected output:
+
+```text
+Hello, Alice!
+```
+
+The script runs the same CMake build steps shown below.
+
 Configure and build the standalone executable:
 
 ```bash
