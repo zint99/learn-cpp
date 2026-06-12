@@ -1,122 +1,91 @@
 # learn-cpp
 
-`learn-cpp` is a minimal C++20 learning project.
+`learn-cpp` 是一个按主题分模块练习 C++20 的学习仓库。
 
-The first version intentionally contains one small program: `learn-cpp`. It is used
-to show the basic structure of a modern C++ project:
+每个一级目录代表一个学习主题。目录名前面的数字表示推荐学习顺序：
 
-- a reusable library in `include/` and `source/`
-- a command-line executable in `standalone/`
-- automated tests in `test/`
-- documentation scaffolding in `documentation/`
-- CMake build files for each project entry point
+```text
+00-welcome/
+01-basics/
+```
 
-The goal is to keep the starting point easy to read, build, run, and test before
-adding more C++ examples.
+每个主题尽量保持独立，包含自己的示例代码、`CMakeLists.txt` 和 `README.md`。根目录的 CMake 文件只负责聚合这些主题，方便一次性配置和构建。
 
-## Build And Run The Welcome Program
+## 当前主题
 
-For the shortest path, use the learner entry script:
+| 目录 | 说明 |
+| --- | --- |
+| `00-welcome/` | 欢迎程序，用于认识项目结构、命令行程序和测试 |
+| `01-basics/` | 基础语法练习，覆盖 `main`、变量、函数和标准输出 |
+
+## 推荐运行方式
+
+运行欢迎程序：
 
 ```bash
 ./scripts/run-welcome.sh
 ```
 
-Expected output:
-
-```text
-Hello, World!
-```
-
-You can pass a name:
+传入名字：
 
 ```bash
 ./scripts/run-welcome.sh Alice
 ```
 
-Expected output:
+运行指定主题：
+
+```bash
+./scripts/run-topic.sh 00-welcome
+./scripts/run-topic.sh 01-basics
+```
+
+## 手动构建
+
+配置并构建整个学习仓库：
+
+```bash
+cmake -S . -B build/learn-cpp
+cmake --build build/learn-cpp
+```
+
+运行欢迎程序：
+
+```bash
+./build/learn-cpp/00-welcome/learn-cpp-welcome --name World --lang en
+```
+
+运行基础语法示例：
+
+```bash
+./build/learn-cpp/01-basics/learn-cpp-basics
+```
+
+## 运行测试
+
+当前测试集中在 `00-welcome/` 主题中：
+
+```bash
+CTEST_OUTPUT_ON_FAILURE=1 cmake --build build/learn-cpp --target test
+```
+
+## 添加新主题
+
+新增主题时，建议使用数字前缀保持学习顺序：
 
 ```text
-Hello, Alice!
+02-functions/
+03-classes/
+04-stl/
+05-templates/
+06-cpp20/
 ```
 
-The script runs the same CMake build steps shown below.
+每个主题至少包含：
 
-Configure and build the standalone executable:
+- `README.md`：说明学习目标和运行方式
+- `CMakeLists.txt`：定义该主题的构建目标
+- 一个最小可运行示例
 
-```bash
-cmake -S standalone -B build/standalone
-cmake --build build/standalone
-```
+## 致谢
 
-Run it:
-
-```bash
-./build/standalone/learn-cpp --name World --lang en
-```
-
-Expected output:
-
-```text
-Hello, World!
-```
-
-Show the available options:
-
-```bash
-./build/standalone/learn-cpp --help
-```
-
-## Run Tests
-
-Configure and build the test target:
-
-```bash
-cmake -S test -B build/test
-cmake --build build/test
-```
-
-Run the tests:
-
-```bash
-CTEST_OUTPUT_ON_FAILURE=1 cmake --build build/test --target test
-```
-
-You can also run the test executable directly:
-
-```bash
-./build/test/LearnCppTests
-```
-
-## Build Everything
-
-The `all/` entry point exposes the standalone executable, tests, and
-documentation target in one build tree:
-
-```bash
-cmake -S all -B build
-cmake --build build
-```
-
-Run the standalone executable from the combined build:
-
-```bash
-./build/standalone/learn-cpp --name Learner --lang en
-```
-
-Run the tests from the combined build:
-
-```bash
-./build/test/LearnCppTests
-```
-
-## Current Scope
-
-This repository is intentionally small. The first version keeps only the
-`learn-cpp` example and uses it to introduce the project workflow. More C++20
-language examples can be added later after this minimal baseline is clear.
-
-## Acknowledgements
-
-This project started from the
-[Modern C++ Starter](https://github.com/TheLartians/ModernCppStarter) template.
+本项目最初基于 [Modern C++ Starter](https://github.com/TheLartians/ModernCppStarter) 模板创建。

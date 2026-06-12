@@ -1,4 +1,3 @@
-#include <fmt/format.h>
 #include <learncpp/greeter.h>
 
 using namespace learncpp;
@@ -9,12 +8,12 @@ std::string Greeter::greet(LanguageCode lang) const {
   switch (lang) {
     default:
     case LanguageCode::EN:
-      return fmt::format("Hello, {}!", name);
+      return "Hello, " + name + "!";
     case LanguageCode::DE:
-      return fmt::format("Hallo {}!", name);
+      return "Hallo " + name + "!";
     case LanguageCode::ES:
-      return fmt::format("¡Hola {}!", name);
+      return "¡Hola " + name + "!";
     case LanguageCode::FR:
-      return fmt::format("Bonjour {}!", name);
+      return "Bonjour " + name + "!";
   }
 }
