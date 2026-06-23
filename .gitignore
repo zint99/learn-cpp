@@ -1,4 +1,6 @@
 /build*
+compile_commands.json
+.cache/
 /.vscode
 /cpm_modules
 .DS_Store
